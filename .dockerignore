@@ -1,0 +1,10 @@
+*
+!src/
+!src/*.py
+!tests/
+!tests/*.py
+!tests/bookings.csv
+!sql/
+!sql/*.sql
+!requirements.txt
+**/__pycache__/

@@ -1,0 +1,3 @@
+hotel,bookings,flagged,flagged_pct,cancellations,no_shows,valued_stays,estimated_value
+City Hotel,4,2,50.00,2,0,1,361.50
+Resort Hotel,4,1,25.00,0,1,2,580.00

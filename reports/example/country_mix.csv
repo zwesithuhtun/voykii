@@ -1,0 +1,6 @@
+country,bookings,checked_out
+FRA,2,0
+GBR,2,1
+PRT,2,2
+DEU,1,1
+Unknown,1,1

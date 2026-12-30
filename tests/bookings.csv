@@ -1,0 +1,9 @@
+hotel,country,distribution_channel,is_canceled,reservation_status,arrival_date_year,arrival_date_month,arrival_date_day_of_month,adults,babies,children,stays_in_week_nights,stays_in_weekend_nights,adr,lead_time,agent
+City Hotel,PRT,Direct,0,Check-Out,2016,February,29,2,0,1,2,1,120.50,10,NULL
+City Hotel,FRA,TA/TO,1,Canceled,2016,March,1,2,0,0,3,0,80,85,7
+Resort Hotel,NA,Direct,0,Check-Out,2016,March,2,2,0,NA,2,0,100,4,NULL
+Resort Hotel,GBR,TA/TO,1,No-Show,2016,March,3,1,0,0,1,0,65,21,7
+City Hotel,PRT,Direct,0,Check-Out,2016,March,4,0,0,0,0,0,0,0,NULL
+Resort Hotel,DEU,Direct,0,Check-Out,2016,March,5,1,0,0,1,0,-5,2,NULL
+City Hotel,FRA,TA/TO,1,Canceled,2016,March,1,2,0,0,3,0,80,85,7
+Resort Hotel,GBR,TA/TO,0,Check-Out,2016,March,6,2,1,0,3,1,95,90,7

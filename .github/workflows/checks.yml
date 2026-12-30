@@ -1,0 +1,34 @@
+name: Warehouse checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build pipeline and start PostgreSQL
+        run: |
+          docker compose build pipeline
+          docker compose up -d --wait db
+      - name: Check transformations and database behavior
+        run: docker compose run --rm -T pipeline python -m pytest -q
+      - name: Run reproducible sample
+        run: docker compose run --rm -T pipeline python -m src.pipeline --sample
+      - name: Refresh public data on main or by request
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        run: |
+          docker compose run --rm -T pipeline python -m src.pipeline
+          cat reports/latest/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: voykii-reports
+          path: reports/
+          if-no-files-found: error
+      - name: Stop services
+        if: always()
+        run: docker compose down
