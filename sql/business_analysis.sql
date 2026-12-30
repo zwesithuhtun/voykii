@@ -26,3 +26,17 @@ SELECT
 FROM voykii.booking_detail
 GROUP BY hotel
 ORDER BY cancellation_rate DESC;
+
+-- Q4: Booking volume by hotel and distribution channel
+-- Include all reservation outcomes. Break ties by channel name.
+SELECT
+    h.hotel,
+    c.channel,
+    COUNT(*) AS total_bookings
+FROM voykii.fact_bookings AS f
+JOIN voykii.dim_hotel AS h
+    ON f.hotel_id = h.hotel_id
+JOIN voykii.dim_channel AS c
+    ON f.channel_id = c.channel_id
+GROUP BY h.hotel, c.channel
+ORDER BY h.hotel, total_bookings DESC, c.channel;

@@ -2,9 +2,13 @@
 
 **Hotel booking data pipeline** · Python 3.12 · pandas · PostgreSQL 16 · Docker Compose · GitHub Actions
 
-How much does the cancellation rate change when a hotel counts no-shows separately? Voykii compares the source cancellation flag with the final outcome of each reservation. It also reports how many bookings lack reliable guest counts and checks whether reloading the same file changes the results.
+**[View the full report for 119,390 hotel bookings](reports/latest/summary.md)**
 
-[Example report](reports/example/summary.md) · [SQL analysis](sql/analytics.sql) · [Quality rules](docs/decisions.md) · [Test evidence](docs/verification.md)
+How much does the cancellation rate change when a hotel counts no-shows separately? Across both hotels, 43,017 bookings ended in cancellation (36.03%). Including 1,207 no-shows raised the rate to 37.04%, a difference of **1.01 percentage points**.
+
+Voykii compares the source cancellation flag with each reservation’s final status, identifies missing guest counts and checks that reloading the same file preserves totals.
+
+[Business queries](sql/business_analysis.sql) · [SQL views](sql/analytics.sql) · [Quality rules](docs/decisions.md) · [Test evidence](docs/verification.md) · [Synthetic example](reports/example/summary.md)
 
 ## Run the pipeline
 
